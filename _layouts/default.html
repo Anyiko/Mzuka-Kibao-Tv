@@ -1,20 +1,18 @@
 {% include base.html %}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: page.lang | default: 'en' }}">
-
   {% include head.html %}
-
-  <body {% if page.url == "/" %}class="homepage"{% endif %}>
-
+  <body class="{% if page.url == '/' %}mzuka-page{% else %}legacy-page{% endif %}">
     <main class="main" aria-label="Content">
-	  {% include header.html %}
+      {% unless page.url == "/" %}{% include header.html %}{% endunless %}
       {{ content }}
     </main>
-
-	{% include footer.html %}
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  	<script src="{{base}}/assets/js/scripts.js"></script>
+    {% unless page.url == "/" %}{% include footer.html %}{% endunless %}
+    {% if page.url == "/" %}
+      <script src="{{ base }}/assets/js/mzuka-home.js"></script>
+    {% else %}
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+      <script src="{{base}}/assets/js/scripts.js"></script>
+    {% endif %}
   </body>
-
 </html>
